@@ -1,0 +1,477 @@
+{
+  "modelType": "AssetAdministrationShell",
+  "id": "aas--urn:inscobee:smartfactory:aas-001",
+  "idShort": "AAS-001",
+  "administration": {"version": "1.0", "revision": "0"},
+  "assetInformation": {
+    "assetKind": "Instance",
+    "globalAssetId": "urn:inscobee:sf:elec:p250910"
+  },
+  "specificAssetIds": [
+    { "name": "manufacturer", "value": "WEBSen" },
+    { "name": "model", "value": "X-200" },
+    { "name": "organizationAssetId", "value": "https://github.com/himap1004/AAS/WEBSen" }
+  ],
+  "submodels": [
+  {
+      "id": "submodel--PowerMeter",
+      "idShort": "PowerMeter",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Power Measurement Unit",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/PowerMeter"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": null, "submodelElements": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "TotW", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kW", "description": "Total Active Power"},
+        {"idShort": "TotVAr", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kVar", "description": "Total Reactive Power"},
+        {"idShort": "TotWh", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kWh", "description": "Total Active Energy"},
+        {"idShort": "TotVArh", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kVarh", "description": "Total Reactive Energy"},
+        {"idShort": "Hz", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Hz", "description": "Frequency"},
+        {"idShort": "TotPF", "modelType": "Property", "value": 0.0, "valueType": "double", "description": "Total Power Factor"},
+        {"idShort": "A.phsA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A", "description": "Current Phase A"},
+        {"idShort": "A.phsB", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A", "description": "Current Phase B"},
+        {"idShort": "A.phsC", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A", "description": "Current Phase C"},
+        {"idShort": "A.neut", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A", "description": "Neutral Current"},
+        {"idShort": "PhV.phsA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V", "description": "Phase Voltage A"},
+        {"idShort": "PhV.phsB", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V", "description": "Phase Voltage B"},
+        {"idShort": "PhV.phsC", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V", "description": "Phase Voltage C"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--PowerQuality",
+      "idShort": "PowerQuality",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Measurement Unit",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/PowerQuality"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "TotWh", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Wh", "description": "Total Active Energy"},
+        {"idShort": "TotVArh", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Varh", "description": "Total Reactive Energy"},
+        {"idShort": "TotW", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "W", "description": "Total Active Power"},
+        {"idShort": "W.phsA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "W", "description": "Active Power Phase A"},
+        {"idShort": "W.phsB", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "W", "description": "Active Power Phase B"},
+        {"idShort": "W.phsC", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "W", "description": "Active Power Phase C"},
+        {"idShort": "TotVAr", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Var", "description": "Total Reactive Power"},
+        {"idShort": "VAr.phsA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Var", "description": "Reactive Power Phase A"},
+        {"idShort": "VAr.phsB", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Var", "description": "Reactive Power Phase B"},
+        {"idShort": "VAr.phsC", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Var", "description": "Reactive Power Phase C"},
+        {"idShort": "Imb.vol", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Voltage Imbalance"},
+        {"idShort": "Imb.amp", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Current Imbalance"},
+        {"idShort": "ThdVol", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Total Voltage THD"},
+        {"idShort": "ThdAmp", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Total Current THD"},
+        {"idShort": "ThdVol.phsA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Voltage THD Phase A"},
+        {"idShort": "ThdVol.phsB", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Voltage THD Phase B"},
+        {"idShort": "ThdVol.phsC", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Voltage THD Phase C"},
+        {"idShort": "ThdAmp.phsA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Current THD Phase A"},
+        {"idShort": "ThdAmp.phsB", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Current THD Phase B"},
+        {"idShort": "ThdAmp.phsC", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Current THD Phase C"},
+        {"idShort": "TmpAmb", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "°C", "description": "Ambient Temperature"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--AirCompressor",
+      "idShort": "AirCompressor",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Air Compressor",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/mechanical/v1/AirCompressor"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "PresDis", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "bar"},
+        {"idShort": "TmpDis", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree"},
+        {"idShort": "TmpOut", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree"},
+        {"idShort": "Vol", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V"},
+        {"idShort": "motorW", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kW"},
+        {"idShort": "Spd", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "RPM"},
+        {"idShort": "OpTmh", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "h", "description": "total operation time"},
+        {"idShort": "TotWh", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kWh", "description": "total power consumption"},
+        {"idShort": "faultCode", "modelType": "Property", "value": 0, "valueType": "integer"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--ProtectionRelay",
+      "idShort": "ProtectionRelay",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Protection Relay",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/ProtectionRelay"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "Str.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "General Protection Start"},
+        {"idShort": "Str.op", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Instantaneous Overcurrent 50 Start"},
+        {"idShort": "Op.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Time Overcurrent 51 "},
+        {"idShort": "OpOv.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Overvoltage 59 "},
+        {"idShort": "OpDirOc.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Directional Overcurrent 67 "},
+        {"idShort": "OpFreq.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Frequency 81 "},
+        {"idShort": "OpDif.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Differential 87 "},
+        {"idShort": "OpSyn.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Synchronizing 25 "},
+        {"idShort": "OpUv.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Undervoltage 27 "},
+        {"idShort": "OpDir.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Directional 32 "},
+        {"idShort": "OpUc.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Undercurrent 37 "},
+        {"idShort": "OpTmp.general", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "RESET", "1": "PICKUP", "2": "TRIP"}, "description": "Thermal 49 "},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--EnvSupervision",
+      "idShort": "EnvSupervision",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Environmental Supervision",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/en/v1/EnvironmentalSupervision"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "TmpAmb", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "Ambient Temperature"},
+        {"idShort": "RhAmb", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Ambient Humidity"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--AirSupervision",
+      "idShort": "AirSupervision",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Air Supervision",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/en/v1/AirSupervision"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "Dens.co2", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "ppm", "description": "CO2 Density"},
+        {"idShort": "Dens.o2", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "O2 Density"},
+        {"idShort": "Dens.tvoc", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "ppb", "description": "TVOC Density"},
+        {"idShort": "Dens.pm2_5", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "µg/m³", "description": "PM2.5 Density"},
+        {"idShort": "Dens.pm10", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "µg/m³", "description": "PM10 Density"},
+        {"idShort": "Idx.smog", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "index", "description": "Smog Index"},
+        {"idShort": "Dens.formaldehyde", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "ppb", "description": "Formaldehyde Density"},
+        {"idShort": "Dens.co", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "ppm", "description": "Carbon Monoxide Density"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+   {
+      "id": "submodel--GSupervision",
+      "idShort": "GSupervision",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Genaral Supervision",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/GenaralSupervision"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "Lux", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "lx", "description": "Illuminance"},
+        {"idShort": "alm", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "normal", "1": "caution", "3": "warning", "4": "critical"}},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--SWEnvSupervision",
+      "idShort": "SWEnvSupervision",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Switchgear Environmental Supervision",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/SwitchgearEnvironmentalSupervision"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "TmpIn", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "Internal Temperature"},
+        {"idShort": "TmpSur", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "Surface Temperature"},
+        {"idShort": "RhIn", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Internal Humidity"},
+        {"idShort": "RhAbs", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "g/m³", "description": "Absolute Humidity"},
+        {"idShort": "DoorPos", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": {"0": "Closed", "1": "Opened"], "description": "Door Position"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--TrCondSupervision",
+      "idShort": "TrCondSupervision",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Transformer Condition Supervision",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/TransformerConditionSupervision"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "TmpOil1", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "Oil Temperature 1"},
+        {"idShort": "TmpOil2", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "Oil Temperature 2"},
+        {"idShort": "TmpWdg1", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "Winding Temperature 1"},
+        {"idShort": "TmpWdg2", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "Winding Temperature 2"},
+        {"idShort": "RhRel", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "%", "description": "Relative Humidity"},
+        {"idShort": "WatAct", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "AW", "description": "Water Activity"},
+        {"idShort": "MstOil", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "ppm", "description": "Oil Moisture"},
+        {"idShort": "TevPeak", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "mV", "description": "TEV Peak"},
+        {"idShort": "TevEvtCnt", "modelType": "Property", "value": 0, "valueType": "integer", "description": "TEV Event Count"},
+        {"idShort": "TevLastEvt", "modelType": "Property", "value": 1694041800000, "valueType": "double", "unit": "ms", "description": "TEV Last Event Time"},
+        {"idShort": "PdCnt", "modelType": "Property", "value": 0, "valueType": "integer", "description": "PD Pulse Count"},
+        {"idShort": "PdMag", "modelType": "Property", "value": 0.0, "valueType": "double", "description": "PD Max Magnitude"},
+        {"idShort": "PdLastEvt", "modelType": "Property", "value": 1693901045000, "valueType": "double", "unit": "ms", "description": "PD Last Event Time"},
+        {"idShort": "alm", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "normal", "1": "caution", "3": "warning", "4": "critical"}},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--VibSupervision",
+      "idShort": "VibSupervision",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Vibrationl Supervision",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/mechanical/v1/VibrationlSupervision"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "Vbr", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "mm/s", "description": "full vibration"},
+        {"idShort": "AxDsp", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "μm", "description": "axial displacement"},
+        {"idShort": "alm", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "normal", "1": "caution", "3": "warning", "4": "critical"}},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--ARCSupervision",
+      "idShort": "ARCSupervision",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "ARC Supervision",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/ARCSupervision"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "ArcDetected", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Arc Event"},
+        {"idShort": "ArcCount", "modelType": "Property", "value": 0, "valueType": "integer", "description": "Arc Counter"},
+        {"idShort": "alm", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "normal", "1": "caution", "3": "warning", "4": "critical"}},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--SWConditionMonitoring",
+      "idShort": "SWConditionMonitoring",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Condensation Prevention",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/SWConditionMonitoring"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "Tmpdew", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "dew point temperature"},
+        {"idShort": "deltaDP", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "degree", "description": "Difference between current temperature and dew point"},
+        {"idShort": "CondProb", "modelType": "Property", "value": 0.05, "valueType": "double", "description": "Condensation probability"},
+        {"idShort": "alm", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "normal", "1": "caution", "3": "warning", "4": "critical"}},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--InverterMeasurement"",
+      "idShort": "InverterMeasurement"",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "인버터 계측",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/InverterMeasurement"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "Hz", "modelType": "Property", "value": 60.0, "valueType": "double", "unit": "Hz"},
+        {"idShort": "Vol", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V"},
+        {"idShort": "RefHz", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Hz"},
+        {"idShort": "RefTrq", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Nm"},
+        {"idShort": "OutTrq", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Nm"},
+        {"idShort": "OutW", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kW"},
+        {"idShort": "OutA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A"},
+        {"idShort": "OutV", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V"},
+        {"idShort": "faultCode", "modelType": "Property", "value": 0, "valueType": "integer"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--SolarPV",
+      "idShort": "SolarPV",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "SolarPV",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/SolarPV"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "NamPlt", "modelType": "SubmodelElementCollection", "value": [
+            { "idShort": "vendor", "modelType": "Property", "value": "AAAA", "valueType": "string",  "description": "manufacturer" },
+            { "idShort": "modelNum", "modelType": "Property", "value": "123456789", "valueType": "string", "description": "model number" }]},
+        {"idShort": "PVVol", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V"},
+        {"idShort": "PVAmp", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A"},
+        {"idShort": "PVW", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kW"},
+        {"idShort": "GrVol", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V"},
+        {"idShort": "GrAmp", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A"},
+        {"idShort": "GrW", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "kW"},
+        {"idShort": "PF", "modelType": "Property", "value": 0.0, "valueType": "double"},
+        {"idShort": "Hz", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "Hz"},
+        {"idShort": "PhVA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V"},
+        {"idShort": "PhVB", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V"},
+        {"idShort": "PhVC", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "V"},
+        {"idShort": "PhAA", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A"},
+        {"idShort": "PhAB", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A"},
+        {"idShort": "PhAC", "modelType": "Property", "value": 0.0, "valueType": "double", "unit": "A"},
+        {"idShort": "faultCode", "modelType": "Property", "value": 0, "valueType": "integer"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--CircuitBreaker",
+      "idShort": "CB",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Circuit Breaker",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/CircuitBreaker"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "BlkOpn", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Block Opening"},
+        {"idShort": "BlkCls", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Block Closing"},
+        {"idShort": "OpOpn", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Operate Open Counter"},
+        {"idShort": "OpCls", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Operate Close Counter"},
+        {"idShort": "Pos", "modelType": "Property", "value": "Close", "valueType": "string", "enumValues": ["Open", "Close", "Service"], "description": "Position"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--DisconnectorSwitch", 
+      "idShort": "DS",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Disconnector Switch",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/DisconnectorSwitch"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "BlkOpn", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Block Opening"},
+        {"idShort": "BlkCls", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Block Closing"},
+        {"idShort": "OpOpn", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Operate Open Counter"},
+        {"idShort": "OpCls", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Operate Close Counter"},
+        {"idShort": "Pos", "modelType": "Property", "value": "Close", "valueType": "string", "enumValues": ["Open", "Close", "Service"], "description": "Position"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--Earthing Switch",
+      "idShort": "ES", 
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Earthing Switch",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/EarthingSwitch"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "BlkOpn", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Block Opening"},
+        {"idShort": "BlkCls", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Block Closing"},
+        {"idShort": "OpOpn", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Operate Open Counter"},
+        {"idShort": "OpCls", "modelType": "Property", "value": false, "valueType": "boolean", "description": "Operate Close Counter"},
+        {"idShort": "Pos", "modelType": "Property", "value": "Close", "valueType": "string", "enumValues": ["Open", "Close", "Service"], "description": "Position"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--Heater Control",
+      "idShort": "HeaterCtrl",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Heater Control",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/HeaterControl"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "pos", "modelType": "Property", "value": "0", "valueType": "integer", "enumValues": { "0": "stop", "1": "run", "2": "unknown"}},
+        {"idShort": "ctlVal", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "stop", "1": "run"}},
+        {"idShort": "TmAct", "modelType": "Property", "value": 0, "valueType": "integer", "unit": "ms", "description": "Timer Active"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--Fan Control",
+      "idShort": "FanCtrl",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Fan Control",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/FanControl"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "pos", "modelType": "Property", "value": "0", "valueType": "integer", "enumValues": { "0": "stop", "1": "run", "2": "unknown"}},
+        {"idShort": "ctlVal", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "stop", "1": "run"}},
+        {"idShort": "TmAct", "modelType": "Property", "value": 0, "valueType": "integer", "unit": "ms", "description": "Timer Active"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--Dehumidifier Control",
+      "idShort": "DehumCtrl",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Dehumidifier Control",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/DehumidifierControl"}]},
+      "submodelElements": [
+        {"idShort": "Beh", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "on", "1": "blocked", "3": "test", "4": "test/blocked", "5": "off"}, "description": "Behaviour"},
+        {"idShort": "Health", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "running", "1": "stopped", "3": "no_data", "4": "invalid_data"}, "description": "Health Status, OPcode"},
+        {"idShort": "pos", "modelType": "Property", "value": "0", "valueType": "integer", "enumValues": { "0": "stop", "1": "run", "2": "unknown"}},
+        {"idShort": "ctlVal", "modelType": "Property", "value": 0, "valueType": "integer", "enumValues": { "0": "stop", "1": "run"}},
+        {"idShort": "TmAct", "modelType": "Property", "value": 0, "valueType": "integer", "unit": "ms", "description": "Timer Active"},
+        {"idShort": "t", "modelType": "Property", "value": "2023-09-05T10:24:05.000Z", "valueType": "dateTime",  "description": "ISO 8601 Date and time format"}
+      ]
+    },
+    {
+      "id": "submodel--connectivity", 
+      "idShort": "connectivity",
+      "modelType": "Submodel",
+      "kind": "Instance",
+      "description": "Communication Tracking",
+      "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://github.com/himap1004/AAS/electrical/v1/connectivity"}]},
+      "submodelElements": [
+        {"idShort": "LnkAddr", "modelType": "Property", "value": "192.168.1.100", "valueType": "string", "description": "Link Address (IP)"},
+        {"idShort": "PhyAddr", "modelType": "Property", "value": "00:1A:2B:3C:4D:5E", "valueType": "string", "description": "Physical Address (MAC)"},
+        {"idShort": "PrtNam", "modelType": "Property", "value": "OPC-UA", "valueType": "string", "description": "Protocol Name"},
+        {"idShort": "LnkSt", "modelType": "Property", "value": "Connected", "valueType": "string", "enumValues": ["Connected", "Disconnected"], "description": "Link Status"}
+      ]
+    }
+  ]
+}
